@@ -56,8 +56,22 @@ To make the project reproducible for development, the original source files, pro
 
 ## License and third-party components
 
-The repository includes a `LICENSE` file containing the **GNU General Public License v3.0**. The package also includes .NET runtime and compatibility assemblies. Their upstream license terms may apply independently; review the relevant Microsoft and third-party notices before redistributing a modified bundle. This repository does not currently include a separate third-party notices inventory.
+The repository contains multiple software components, and **the terms that apply to one component do not automatically replace the terms that apply to another**.
 
+### Licenses identified in the current package
+
+- **GNU General Public License v3.0 (GPL-3.0)** — the repository's root [`LICENSE`](./LICENSE) file declares this license for the project. It applies to project code to the extent the relevant rights holder has licensed that code under GPL-3.0; it does not override separate licenses for bundled third-party components.
+- **.NET Library License (Microsoft)** — applies to the Windows-distribution binaries `coreclr.dll` and `Microsoft.DiaSymReader.Native.amd64.dll` present in this package. See Microsoft's [official Windows .NET license mapping](https://github.com/dotnet/core/blob/v9.0.3/license-information-windows.md) and the [license terms](https://dotnet.microsoft.com/dotnet_library_license.htm).
+- **MIT License** — applies to the other .NET runtime/framework binaries under Microsoft's Windows .NET license mapping, and to the `Microsoft.Windows.Compatibility` 9.0.3 NuGet package referenced by the deployment metadata. See the [.NET runtime license](https://github.com/dotnet/runtime/blob/v9.0.3/LICENSE.TXT) and [Microsoft.Windows.Compatibility 9.0.3](https://www.nuget.org/packages/Microsoft.Windows.Compatibility/9.0.3).
+- **Additional third-party notices and licenses** — the bundled .NET runtime's upstream notice inventory includes, among others, Apache License 2.0, BSD-family licenses (including BSD 2-Clause and other BSD-style terms), the zlib license, Unicode data terms, the W3C Software and Document Notice and License, the Apache License 2.0 with LLVM Exceptions, ISO and Internet Society notices, and public-domain/CC0 or other component-specific permissions.
+
+### Full third-party notices
+
+[`THIRD-PARTY-NOTICES.txt`](./THIRD-PARTY-NOTICES.txt) is included from the official `.NET Runtime v9.0.3` source distribution **without changes**. It contains the full upstream copyright and license notices for the third-party materials recorded by the .NET Runtime project. Consult that file for the original wording and the component-specific conditions; the summary above is not a substitute for those notices.
+
+The notice inventory is the upstream .NET Runtime inventory, not a claim that every listed project is a direct dependency of this screensaver. The package metadata specifically identifies `.NET 9.0.3 / win-x64` and `Microsoft.Windows.Compatibility 9.0.3`.
+
+Before redistributing a modified bundle, preserve the applicable license texts and notices. This README is an informational summary, not legal advice.
 ---
 
 # Русская версия
@@ -100,6 +114,19 @@ The repository includes a `LICENSE` file containing the **GNU General Public Lic
 
 Каталог `publish/` содержит копии файлов, уже размещённых в корне, что увеличивает размер репозитория. Перед дальнейшей разработкой стоит добавить исходный проект, инструкции по сборке и перечень сторонних компонентов.
 
-## Лицензия
+## Лицензии и сторонние компоненты
 
-В файле `LICENSE` находится **GNU GPL v3.0**. При этом включённые в дистрибутив компоненты .NET и сторонние библиотеки могут иметь собственные условия распространения. Перед публикацией изменённого пакета следует проверить соответствующие лицензии и уведомления; отдельного перечня сторонних компонентов в репозитории сейчас нет.
+В репозитории находятся компоненты с разными условиями лицензирования. **Лицензия проекта не отменяет отдельные условия лицензий входящих в сборку библиотек и среды выполнения.**
+
+- **GNU General Public License v3.0 (GPL-3.0)** — файл [`LICENSE`](./LICENSE) в корне репозитория указывает эту лицензию для проекта. Она распространяется на код проекта в той мере, в какой правообладатель лицензировал этот код под GPL-3.0; она не заменяет лицензии сторонних компонентов.
+- **.NET Library License (Microsoft)** — применяется к Windows-компонентам `coreclr.dll` и `Microsoft.DiaSymReader.Native.amd64.dll`, присутствующим в дистрибутиве. См. [официальную схему лицензирования .NET для Windows](https://github.com/dotnet/core/blob/v9.0.3/license-information-windows.md) и [условия лицензии](https://dotnet.microsoft.com/dotnet_library_license.htm).
+- **MIT License** — применяется к остальным бинарным файлам .NET runtime/framework согласно лицензированию Windows-сборки Microsoft, а также к пакету NuGet `Microsoft.Windows.Compatibility` версии 9.0.3, который указан в метаданных приложения. См. [лицензию .NET Runtime](https://github.com/dotnet/runtime/blob/v9.0.3/LICENSE.TXT) и [Microsoft.Windows.Compatibility 9.0.3](https://www.nuget.org/packages/Microsoft.Windows.Compatibility/9.0.3).
+- **Дополнительные лицензии и уведомления сторонних компонентов** — в upstream-уведомлениях .NET Runtime перечислены, в частности, Apache License 2.0, лицензии семейства BSD (включая BSD 2-Clause и другие BSD-условия), zlib License, условия использования данных Unicode, W3C Software and Document Notice and License, Apache License 2.0 with LLVM Exceptions, уведомления ISO и Internet Society, а также public-domain/CC0 и другие специальные условия отдельных компонентов.
+
+### Полные уведомления сторонних компонентов
+
+Файл [`THIRD-PARTY-NOTICES.txt`](./THIRD-PARTY-NOTICES.txt) добавлен без изменений из официального исходного репозитория **.NET Runtime v9.0.3**. Он содержит полные уведомления об авторских правах и лицензиях сторонних материалов, отражённых проектом .NET Runtime. Ориентируйтесь на исходные формулировки и условия для конкретных компонентов в этом файле; краткое описание выше их не заменяет.
+
+Этот перечень является официальным перечнем уведомлений .NET Runtime, а не утверждением, что каждый упомянутый в нём проект — прямая зависимость заставки. Метаданные самой сборки указывают на `.NET 9.0.3 / win-x64` и `Microsoft.Windows.Compatibility 9.0.3`.
+
+При распространении изменённого дистрибутива сохраняйте применимые лицензии и уведомления. Этот README носит информационный характер и не является юридической консультацией.
