@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000000; /* Чёрный фон */
+            height: 100vh;
+            font-family: 'Consolas', monospace;
+            cursor: none;
+            overflow: hidden;
+            padding: 20px; /* Отступ от краёв */
+        }
+
+        .terminal {
+            color: #ffffff; /* Белый текст */
+            font-size: 14px; /* Стандартный размер терминала */
+            line-height: 1.2;
+            white-space: pre-wrap;
+            user-select: none;
+            text-align: left; /* Выравнивание по левому краю */
+        }
+
+        .prompt {
+            display: inline-block;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 16px;
+            background: #ffffff; /* Белый курсор */
+            vertical-align: text-top;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="terminal">
+Microsoft Windows [Version 10.0.22621.3296]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Admin><span class="cursor"></span>
+    </div>
+
+    <script>
+        // Закрытие при любом взаимодействии
+        document.addEventListener('keydown', closeApp);
+        document.addEventListener('click', closeApp);
+
+        function closeApp() {
+            window.close();
+            document.body.innerHTML = '';
+        }
+
+        // Фикс для позиционирования текста
+        document.body.style.setProperty('padding', '20px', 'important');
+    </script>
+</body>
+</html>
